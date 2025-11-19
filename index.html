@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculadora do Custo da Água de Garrafa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <!-- SEO básico -->
+  <meta name="description" content="Descubra quanto sua família gasta por ano com água de garrafa e compare com o investimento em um filtro de alta performance.">
+  <meta name="keywords" content="água de garrafa, filtro de água, economia, saúde, hidratação, Royal, Nipponflex">
+  <meta name="author" content="JF Saúde Oficial">
+  
+  <!-- Open Graph / Preview redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calculadora do Custo da Água de Garrafa">
+  <meta property="og:description" content="Veja quanto você gasta com água de garrafa e como um filtro de alta performance pode fazer você economizar.">
+  <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Calculadora+da+Agua">
+  <meta property="og:url" content="https://seu-dominio-ou-link-aqui.com">
+  <meta property="og:locale" content="pt_BR">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora do Custo da Água de Garrafa">
+  <meta name="twitter:description" content="Calcule seu gasto com água de garrafa em poucos segundos.">
+  <meta name="twitter:image" content="https://via.placeholder.com/1200x630.png?text=Calculadora+da+Agua">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0f78c6, #35b0ff);
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      text-align: center;
+      margin: 0 0 6px;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      text-align: center;
+      margin-bottom: 18px;
+      color: #475569;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: #0f172a;
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5f5;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="number"]:focus {
+      border-color: #0f78c6;
+      box-shadow: 0 0 0 1px rgba(15, 120, 198, 0.2);
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 999px;
+      background: #0f78c6;
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+      box-shadow: 0 12px 25px rgba(15, 120, 198, 0.35);
+    }
+
+    button:hover {
+      background: #0c5e9c;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(15, 120, 198, 0.28);
+    }
+
+    .results {
+      margin-top: 16px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .results h2 {
+      font-size: 1rem;
+      margin: 0 0 6px;
+      color: #0f172a;
+    }
+
+    .results p {
+      margin: 4px 0;
+      color: #1f2933;
+    }
+
+    .highlight {
+      font-weight: 700;
+    }
+
+    .cta-box {
+      margin-top: 10px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      background: #e0f2fe;
+      font-size: 0.82rem;
+      color: #0f172a;
+    }
+
+    .cta-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cta-whatsapp {
+      margin-top: 8px;
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #22c55e;
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 999px;
+      box-shadow: 0 10px 20px rgba(34, 197, 94, 0.35);
+    }
+
+    .cta-whatsapp:hover {
+      background: #16a34a;
+    }
+
+    .footer {
+      margin-top: 10px;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        margin: 12px;
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Calculadora do Custo da Água de Garrafa</h1>
+    <p class="subtitle">Descubra quanto você gasta por ano e veja por que um filtro de alta performance pode sair muito mais barato.</p>
+
+    <div class="field-group">
+      <label for="pessoas">Número de pessoas na família</label>
+      <input type="number" id="pessoas" min="1" value="4" />
+    </div>
+
+    <div class="field-group">
+      <label for="consumoPessoa">Consumo diário por pessoa (litros)</label>
+      <input type="number" id="consumoPessoa" min="0" step="0.1" value="2" />
+      <div class="hint">Ex.: 2L por pessoa por dia</div>
+    </div>
+
+    <div class="field-group">
+      <label for="precoLitro">Preço médio por litro de água (US$)</label>
+      <input type="number" id="precoLitro" min="0" step="0.01" value="0.35" />
+      <div class="hint">Pacote de 20 L por US$ 7 ≈ 0,35 por litro.</div>
+    </div>
+
+    <button onclick="calcular()">Calcular meu gasto</button>
+
+    <div id="resultado" class="results">
+      <h2>Seu resultado 💧</h2>
+      <p id="resumoConsumo"></p>
+      <p id="resumoGasto"></p>
+      <p id="resumoLongoPrazo"></p>
+
+      <div class="cta-box">
+        <strong>E se esse dinheiro virasse investimento?</strong>
+        <span>Com esse valor, você poderia investir em um filtro de alta performance e ter água de qualidade todos os dias, gastando muito menos a longo prazo.</span>
+      </div>
+
+      <a href="https://wa.me/18564910223?text=Quero%20saber%20como%20economizar%20com%20um%20filtro%20de%20alta%20performance"
+         class="cta-whatsapp"
+         target="_blank"
+         rel="noopener">
+        👉 Quero saber como economizar com um filtro
+      </a>
+    </div>
+
+    <div class="footer">
+      Ferramenta educativa · Ajuste valores conforme sua realidade
+    </div>
+  </div>
+
+  <script>
+    function formatMoney(valor) {
+      if (isNaN(valor)) return "US$ 0,00";
+      return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: 2
+      });
+    }
+
+    function calcular() {
+      const pessoas = parseFloat(document.getElementById("pessoas").value) || 0;
+      const consumoPessoa = parseFloat(document.getElementById("consumoPessoa").value) || 0;
+      const precoLitro = parseFloat(document.getElementById("precoLitro").value) || 0;
+
+      if (pessoas <= 0 || consumoPessoa <= 0 || precoLitro <= 0) {
+        alert("Preencha todos os campos com valores maiores que zero.");
+        return;
+      }
+
+      const consumoDiarioTotal = pessoas * consumoPessoa;
+      const consumoMensal = consumoDiarioTotal * 30;
+      const consumoAnual = consumoDiarioTotal * 365;
+
+      const gastoMensal = consumoMensal * precoLitro;
+      const gastoAnual = consumoAnual * precoLitro;
+      const gasto5Anos = gastoAnual * 5;
+
+      const resumoConsumo = document.getElementById("resumoConsumo");
+      const resumoGasto = document.getElementById("resumoGasto");
+      const resumoLongoPrazo = document.getElementById("resumoLongoPrazo");
+      const resultado = document.getElementById("resultado");
+
+      resumoConsumo.textContent =
+        `Sua família consome aproximadamente ${consumoDiarioTotal.toFixed(1)} L de água por dia, ` +
+        `${consumoMensal.toFixed(0)} L por mês e ${consumoAnual.toFixed(0)} L por ano.`;
+
+      resumoGasto.innerHTML =
+        `Isso representa um gasto aproximado de <span class="highlight">${formatMoney(gastoMensal)}</span> por mês ` +
+        `e <span class="highlight">${formatMoney(gastoAnual)}</span> por ano com água de garrafa.`;
+
+      resumoLongoPrazo.innerHTML =
+        `Se continuar assim, em 5 anos você terá gastado cerca de <span class="highlight">${formatMoney(gasto5Anos)}</span> ` +
+        `somente com água de garrafa.`;
+
+      resultado.style.display = "block";
+    }
+  </script>
+</body>
+</html>
